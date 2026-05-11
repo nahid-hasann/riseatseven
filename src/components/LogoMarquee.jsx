@@ -64,7 +64,7 @@ export default function LogoMarquee() {
 
             {/* ✅ Edge fade — শুধু bg color gradient, blur নেই, logo ঘোলা হবে না */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-0 w-14 md:w-45 z-10 backdrop-blur-md"
+              className="pointer-events-none absolute inset-y-0 left-0 w-14 md:w-56 z-10 backdrop-blur-md"
               style={{
                 background: "linear-gradient(to right, #f2f2f0, transparent)",
                 /* Masking: upore-niche (10% vanish) ebong daan dike (80% vanish) */
@@ -76,10 +76,13 @@ export default function LogoMarquee() {
             />
 
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 w-14 md:w-45 z-10 backdrop-blur-[2px]"
+              className="pointer-events-none absolute inset-y-0 right-0 w-14 md:w-56 z-10 backdrop-blur-md"
               style={{
-                WebkitMaskImage: "linear-gradient(to left, black, transparent)",
-                maskImage: "linear-gradient(to left, black, transparent)",
+                background: "linear-gradient(to left, #f2f2f0, transparent)",
+                WebkitMaskImage: "linear-gradient(to left, black 30%, transparent 95%), linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                maskImage: "linear-gradient(to left, black 30%, transparent 95%), linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                WebkitMaskComposite: "source-in",
+                maskComposite: "intersect",
               }}
             />
 
@@ -87,31 +90,27 @@ export default function LogoMarquee() {
             <div
               className="flex w-max items-center"
               style={{
-                animation: "marquee 35s linear infinite",
+                animation: "marquee 52s linear infinite",
               }}
             >
               {loop.map((logo, idx) => (
                 <React.Fragment key={`${logo.alt}-${idx}`}>
-                  <div className="flex items-center justify-center px-9 h-12 opacity-80 flex-shrink-0">
+                  <div className="flex items-center justify-center px-16 md:px-[100px] h-12 md:h-[70px] opacity-80 flex-shrink-0">
                     {logo.type === "img" ? (
                       <img
                         src={logo.src}
                         alt={logo.alt}
-                        className="h-10 w-auto object-contain"
+                        className="h-10 md:h-[55px] w-auto max-w-[120px] md:max-w-[160px] object-contain"
                         loading="lazy"
                         draggable={false}
                       />
                     ) : (
                       <div
-                        className="h-7 flex items-center"
+                        className="h-7 md:h-[38px] w-auto max-w-[100px] md:max-w-[140px] flex items-center [&>svg]:w-full [&>svg]:h-full object-contain"
                         dangerouslySetInnerHTML={{ __html: logo.svg }}
                       />
                     )}
                   </div>
-                  {/* separator */}
-                  {idx < loop.length - 1 && (
-                    <div className="w-px h-5 bg-black/10 flex-shrink-0" />
-                  )}
                 </React.Fragment>
               ))}
             </div>

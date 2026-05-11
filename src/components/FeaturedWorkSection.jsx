@@ -217,7 +217,6 @@ function DesktopSection() {
                                             <h2
                                                 className="m-0 leading-none"
                                                 style={{
-                                                    fontFamily: "'Syne', sans-serif",
                                                     fontWeight: 700,
                                                     letterSpacing: "-0.03em",
                                                     lineHeight: 1.08,
@@ -254,7 +253,10 @@ function DesktopSection() {
                         className="flex-1 flex items-center justify-center py-5 relative"
                         style={{ cursor: "none" }}
                         onMouseMove={handleImageAreaMouseMove}
-                        onMouseEnter={() => setCursorVisible(true)}
+                        onMouseEnter={(e) => {
+                            setCursorVisible(true);
+                            handleImageAreaMouseMove(e);
+                        }}
                         onMouseLeave={() => { setCursorVisible(false); setHoveredIdx(null); }}
                     >
                         {cursorVisible && (
@@ -438,7 +440,6 @@ function MobileSection() {
                                 <h3
                                     className="text-white font-bold leading-none m-0"
                                     style={{
-                                        fontFamily: "'Syne', sans-serif",
                                         fontSize: "clamp(30px,5.5vw,28px)",
                                         letterSpacing: "-0.02em",
                                     }}
@@ -481,13 +482,15 @@ function MobileSection() {
 export default function FeaturedWorkSection() {
     return (
         <>
-            <FontLoader />
-            <div className="hidden md:block">
-                <DesktopSection />
-            </div>
-            <div className="md:hidden">
-                <MobileSection />
-            </div>
+            <div className="mb-12 lg:mb-24">
+                <FontLoader />
+                <div className="hidden md:block">
+                    <DesktopSection />
+                </div>
+                <div className="md:hidden">
+                    <MobileSection />
+                </div>
+           </div>
         </>
     );
 }

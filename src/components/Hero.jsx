@@ -60,9 +60,9 @@ const Hero = () => {
         'Blog & Resources+': {
             width: 'md:w-[752px]', height: 'h-[288px]',
             items: [
-                { name: "Blog", img: '/blog/1.jpg' },
-                { name: "Category Leaderboard", img: '/blog/2.jpg' },
-                { name: "Multi-Channel Search Report", img: '/blog/3.jpg' }
+                { name: "Blog", img: '/8/111.jpg' },
+                { name: "Category Leaderboard", img: '/8/222.png' },
+                { name: "Multi-Channel Search Report", img: '/8/333.webp' }
             ]
         },
     };
