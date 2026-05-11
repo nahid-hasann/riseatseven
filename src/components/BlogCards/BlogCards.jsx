@@ -284,252 +284,240 @@ const styles = `
    BlogCard (inlined)
 ───────────────────────────────────────── */
 function BlogCard({ post, onMouseMove, onMouseEnter, onMouseLeave: onCardLeave }) {
-    const handleMouseOver = useCallback(() => {
-        window.dispatchEvent(
-            new CustomEvent('component-cursor', {
-                detail: { active: true, icon: 'fa-arrow-up-right' },
-            })
-        )
-    }, [])
-
-    const handleMouseLeave = useCallback(() => {
-        window.dispatchEvent(
-            new CustomEvent('component-cursor', {
-                detail: { active: false, icon: false },
-            })
-        )
-        onCardLeave?.()
-    }, [onCardLeave])
-
-    return (
-        <a
-            href={post.href}
-            className="blog-card-link blog-card-cursor-area circle-mask-container"
-            onMouseOver={handleMouseOver}
-            onMouseLeave={handleMouseLeave}
-            onMouseMove={onMouseMove}
-            onMouseEnter={onMouseEnter}
-        >
-            <div className="blog-card-grid">
-                {post.tag && (
-                    <div className="blog-card-tags">
-                        <span className="blog-card-tag">{post.tag}</span>
-                    </div>
-                )}
-                <div className="blog-card-blur-bg circle-mask">
-                    <picture>
-                        <img src={post.image} alt="" className="blog-card-blur-img" />
-                    </picture>
-                </div>
-                <div className="blog-card-image-wrap">
-                    <picture>
-                        <img src={post.image} alt={post.title} className="blog-card-image" />
-                    </picture>
-                </div>
-            </div>
-            <div className="blog-card-content">
-                <div className="blog-card-meta">
-                    <span className="blog-card-author">
-                        <span className="blog-card-avatar">
-                            <img src={post.authorImg} alt="" />
-                        </span>
-                        {post.author}
-                    </span>
-                    <span className="blog-card-time">
-                        <span className="blog-card-time-icon">⏱</span>
-                        {post.readTime}
-                    </span>
-                </div>
-                <h2 className="blog-card-title js-heading">{post.title}</h2>
-            </div>
-        </a>
+  const handleMouseOver = useCallback(() => {
+    window.dispatchEvent(
+      new CustomEvent('component-cursor', {
+        detail: { active: true, icon: 'fa-arrow-up-right' },
+      })
     )
+  }, [])
+
+  const handleMouseLeave = useCallback(() => {
+    window.dispatchEvent(
+      new CustomEvent('component-cursor', {
+        detail: { active: false, icon: false },
+      })
+    )
+    onCardLeave?.()
+  }, [onCardLeave])
+
+  return (
+    <a
+      href={post.href}
+      className="blog-card-link blog-card-cursor-area circle-mask-container"
+      onMouseOver={handleMouseOver}
+      onMouseLeave={handleMouseLeave}
+      onMouseMove={onMouseMove}
+      onMouseEnter={onMouseEnter}
+    >
+      <div className="blog-card-grid">
+        {post.tag && (
+          <div className="blog-card-tags">
+            <span className="blog-card-tag">{post.tag}</span>
+          </div>
+        )}
+        <div className="blog-card-blur-bg circle-mask">
+          <picture>
+            <img src={post.image} alt="" className="blog-card-blur-img" />
+          </picture>
+        </div>
+        <div className="blog-card-image-wrap">
+          <picture>
+            <img src={post.image} alt={post.title} className="blog-card-image" />
+          </picture>
+        </div>
+      </div>
+      <div className="blog-card-content">
+        <div className="blog-card-meta">
+          <span className="blog-card-author">
+            <span className="blog-card-avatar">
+              <img src={post.authorImg} alt="" />
+            </span>
+            {post.author}
+          </span>
+          <span className="blog-card-time">
+            <span className="blog-card-time-icon">⏱</span>
+            {post.readTime}
+          </span>
+        </div>
+        <h2 className="blog-card-title js-heading">{post.title}</h2>
+      </div>
+    </a>
+  )
 }
 
 /* ─────────────────────────────────────────
    Data
 ───────────────────────────────────────── */
 const blogPosts = [
-    {
-        id: 1,
-        title: 'Rise at Seven Appoints Hollie Lovell as Senior Operations Lead',
-        author: 'Ray Saddiq',
-        authorImg: '/images/blog/author-ray.jpg',
-        readTime: '3 mins',
-        tag: null,
-        image: '/images/blog/blog-1.jpg',
-        href: '/blog/rise-at-seven-appoints-new-senior-ops-lead',
-    },
-    {
-        id: 2,
-        title:
-            'Rise at Seven Exits Sheffield and Triples Manchester as new HQ as they go for global expansion',
-        author: 'Ray Saddiq',
-        authorImg: '/images/blog/author-ray.jpg',
-        readTime: '2 mins',
-        tag: null,
-        image: '/images/blog/blog-2.png',
-        href: '/blog/rise-at-seven-announces-new-global-hq-in-manchester',
-    },
-    {
-        id: 3,
-        title: "Ryan McNamara Is Now Rise at Seven's Global Operations Director",
-        author: 'Carrie Rose',
-        authorImg: '/images/blog/author-carrie.jpg',
-        readTime: '2 mins',
-        tag: 'News',
-        image: '/images/blog/blog-3.jpg',
-        href: '/blog/global-operations-director-promotion',
-    },
+  {
+    id: 1,
+    title: 'Rise at Seven Appoints Hollie Lovell as Senior Operations Lead',
+    author: 'Ray Saddiq',
+    authorImg: '/images/blog/author-ray.jpg',
+    readTime: '3 mins',
+    tag: null,
+    image: '/images/blog/blog-1.jpg',
+    href: '/blog/rise-at-seven-appoints-new-senior-ops-lead',
+  },
+  {
+    id: 2,
+    title:
+      'Rise at Seven Exits Sheffield and Triples Manchester as new HQ as they go for global expansion',
+    author: 'Ray Saddiq',
+    authorImg: '/images/blog/author-ray.jpg',
+    readTime: '2 mins',
+    tag: null,
+    image: '/images/blog/blog-2.png',
+    href: '/blog/rise-at-seven-announces-new-global-hq-in-manchester',
+  },
+  {
+    id: 3,
+    title: "Ryan McNamara Is Now Rise at Seven's Global Operations Director",
+    author: 'Carrie Rose',
+    authorImg: '/images/blog/author-carrie.jpg',
+    readTime: '2 mins',
+    tag: 'News',
+    image: '/images/blog/blog-3.jpg',
+    href: '/blog/global-operations-director-promotion',
+  },
 ]
 
 /* ─────────────────────────────────────────
    Helper: split text into <span> chars
 ───────────────────────────────────────── */
 const splitChars = (text) =>
-    text.split('').map((ch, i) => (
-        <span key={i} className="blog-char">
-            <span className="blog-char-inner">{ch}</span>
-        </span>
-    ))
+  text.split('').map((ch, i) => (
+    <span key={i} className="blog-char">
+      <span className="blog-char-inner">{ch}</span>
+    </span>
+  ))
 
 /* ─────────────────────────────────────────
    BlogCards (main export)
 ───────────────────────────────────────── */
 export default function BlogCards() {
-    const swiperRef = useRef(null)
-    const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
-    const [cursorVisible, setCursorVisible] = useState(false)
+  const swiperRef = useRef(null)
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
+  const [cursorVisible, setCursorVisible] = useState(false)
 
-    const handleMouseMove = useCallback((e) => {
-        setCursorPos({ x: e.clientX, y: e.clientY })
-    }, [])
+  const handleMouseMove = useCallback((e) => {
+    setCursorPos({ x: e.clientX, y: e.clientY })
+  }, [])
 
-    const handleMouseEnter = useCallback(() => {
-        setCursorVisible(true)
-    }, [])
+  const handleMouseEnter = useCallback(() => {
+    setCursorVisible(true)
+  }, [])
 
-    const handleMouseLeave = useCallback(() => {
-        setCursorVisible(false)
-    }, [])
+  const handleMouseLeave = useCallback(() => {
+    setCursorVisible(false)
+  }, [])
 
-    return (
-        <>
-            {/* Inject scoped styles once */}
-            <style>{styles}</style>
+  return (
+    <>
+      {/* Inject scoped styles once */}
+      <style>{styles}</style>
 
-            {/* Global custom cursor */}
-            <div
-                className={`blog-card-custom-cursor ${cursorVisible ? 'visible' : 'hidden'}`}
-                style={{ left: cursorPos.x, top: cursorPos.y }}
-            >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7 17L17 7M7 7h10v10" />
-                </svg>
+      {/* Global custom cursor */}
+      <div
+        className={`blog-card-custom-cursor ${cursorVisible ? 'visible' : 'hidden'}`}
+        style={{ left: cursorPos.x, top: cursorPos.y }}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </div>
+
+      <section className="blog-section">
+        <div className="blog-outer-grid">
+
+          {/* ── Header ── */}
+          <div className="blog-header-col">
+            <div className="blog-header-grid">
+              <div className="blog-heading-cell">
+                <h2 className="blog-heading" aria-label="What's New">
+                  <div className="blog-heading-inner" aria-hidden="true">
+                    <div className="blog-heading-flex">
+                      <span className="blog-word">{splitChars("What's")}</span>
+                      <span className="blog-heading-img">
+                        <picture>
+                          <img
+                            src="/images/blog/heading.jpg"
+                            alt=""
+                            className="blog-heading-img-el"
+                          />
+                        </picture>
+                      </span>
+                      <span className="blog-word">{splitChars('New')}</span>
+                    </div>
+                    {/* Underline: hidden on mobile, visible on lg+ */}
+                    <div className="blog-heading-underline" />
+                  </div>
+                </h2>
+              </div>
+
+              <div className="blog-cta-cell">
+                <a href="/blog" className="relative overflow-hidden bg-[#0f0f0f] text-white font-bold flex items-center justify-center h-[45px] px-[24px] rounded-[24px] hover:rounded-[12px] transition-all duration-300 ease-in-out group/btn active:scale-95 w-max ml-auto">
+                  <div className="relative h-[16px] w-full flex flex-col items-center overflow-hidden pointer-events-none">
+                    <span className="text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
+                    <span className="absolute top-7 text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Carousel ── */}
+          <div className="blog-carousel-col">
+            <div className="blog-carousel">
+              <Swiper
+                modules={[Pagination]}
+                pagination={{
+                  clickable: true,
+                  type: 'progressbar',
+                  el: '.blog-progressbar',
+                }}
+                spaceBetween={20}
+                slidesPerView={1.15}
+                centeredSlides={true}
+                breakpoints={{
+                  640: { slidesPerView: 1.3, spaceBetween: 20, centeredSlides: false },
+                  1024: { slidesPerView: 3, spaceBetween: 20, centeredSlides: false },
+                }}
+                speed={1000}
+                onSwiper={(swiper) => { swiperRef.current = swiper }}
+              >
+                {blogPosts.map((post) => (
+                  <SwiperSlide key={post.id}>
+                    <BlogCard
+                      post={post}
+                      onMouseMove={handleMouseMove}
+                      onMouseEnter={handleMouseEnter}
+                      onMouseLeave={handleMouseLeave}
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
             </div>
 
-            <section className="blog-section">
-                <div className="blog-outer-grid">
+            {/* Progress bar – side padding via .blog-progress-wrap */}
+            <div className="blog-progress-wrap">
+              <div className="blog-progressbar swiper-pagination-progressbar" />
+            </div>
+          </div>
 
-                    {/* ── Header ── */}
-                    <div className="blog-header-col">
-                        <div className="blog-header-grid">
-                            <div className="blog-heading-cell">
-                                <h2 className="blog-heading" aria-label="What's New">
-                                    <div className="blog-heading-inner" aria-hidden="true">
-                                        <div className="blog-heading-flex">
-                                            <span className="blog-word">{splitChars("What's")}</span>
-                                            <span className="blog-heading-img">
-                                                <picture>
-                                                    <img
-                                                        src="/images/blog/heading.jpg"
-                                                        alt=""
-                                                        className="blog-heading-img-el"
-                                                    />
-                                                </picture>
-                                            </span>
-                                            <span className="blog-word">{splitChars('New')}</span>
-                                        </div>
-                                        {/* Underline: hidden on mobile, visible on lg+ */}
-                                        <div className="blog-heading-underline" />
-                                    </div>
-                                </h2>
-                            </div>
+          {/* ── Mobile CTA ── */}
+          <div className="blog-cta-mobile-col">
+            <a href="/blog" className="relative overflow-hidden bg-[#0f0f0f] text-white font-bold flex items-center justify-center h-[45px] w-full rounded-[24px] hover:rounded-[12px] transition-all duration-300 ease-in-out group/btn active:scale-95 mt-4">
+              <div className="relative h-[16px] w-full flex flex-col items-center overflow-hidden pointer-events-none">
+                <span className="text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
+                <span className="absolute top-7 text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
+              </div>
+            </a>
+          </div>
 
-                            <div className="blog-cta-cell">
-                                <a href="/blog" className="blog-cta">
-                                    <div className="blog-cta-inner">
-                                        <div className="blog-cta-text">
-                                            <span>Explore More Thoughts</span>
-                                            <span className="blog-cta-arrow">↗</span>
-                                        </div>
-                                        <div className="blog-cta-text blog-cta-text-dupe">
-                                            <span>Explore More Thoughts</span>
-                                            <span className="blog-cta-arrow">↗</span>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* ── Carousel ── */}
-                    <div className="blog-carousel-col">
-                        <div className="blog-carousel">
-                            <Swiper
-                                modules={[Pagination]}
-                                pagination={{
-                                    clickable: true,
-                                    type: 'progressbar',
-                                    el: '.blog-progressbar',
-                                }}
-                                spaceBetween={20}
-                                slidesPerView={1.15}
-                                centeredSlides={true}
-                                breakpoints={{
-                                    640: { slidesPerView: 1.3, spaceBetween: 20, centeredSlides: false },
-                                    1024: { slidesPerView: 3, spaceBetween: 20, centeredSlides: false },
-                                }}
-                                speed={1000}
-                                onSwiper={(swiper) => { swiperRef.current = swiper }}
-                            >
-                                {blogPosts.map((post) => (
-                                    <SwiperSlide key={post.id}>
-                                        <BlogCard
-                                            post={post}
-                                            onMouseMove={handleMouseMove}
-                                            onMouseEnter={handleMouseEnter}
-                                            onMouseLeave={handleMouseLeave}
-                                        />
-                                    </SwiperSlide>
-                                ))}
-                            </Swiper>
-                        </div>
-
-                        {/* Progress bar – side padding via .blog-progress-wrap */}
-                        <div className="blog-progress-wrap">
-                            <div className="blog-progressbar swiper-pagination-progressbar" />
-                        </div>
-                    </div>
-
-                    {/* ── Mobile CTA ── */}
-                    <div className="blog-cta-mobile-col">
-                        <a href="/blog" className="blog-cta blog-cta-mobile">
-                            <div className="blog-cta-inner">
-                                <div className="blog-cta-text">
-                                    <span>Explore More Thoughts</span>
-                                    <span className="blog-cta-arrow">↗</span>
-                                </div>
-                                <div className="blog-cta-text blog-cta-text-dupe">
-                                    <span>Explore More Thoughts</span>
-                                    <span className="blog-cta-arrow">↗</span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
-                </div>
-            </section>
-        </>
-    )
+        </div>
+      </section>
+    </>
+  )
 }

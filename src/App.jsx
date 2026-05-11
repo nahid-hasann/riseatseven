@@ -17,12 +17,14 @@ function App() {
     <div className="min-h-screen bg-[#f0efed]">
       <AnnouncementBar></AnnouncementBar>
       <Hero></Hero>
-      <LogoMarquee />
-      <HeroServiceSection></HeroServiceSection>
-      <FeaturedWorkSection></FeaturedWorkSection>
-      <ServicesList></ServicesList>
-      <Marquee></Marquee>
-      <LegacyCards></LegacyCards>
+      <div className="mt-[40px] lg:mt-[60px]"><LogoMarquee /></div>
+      <div className="mt-[40px] lg:mt-[60px]"><HeroServiceSection></HeroServiceSection></div>
+      <div className="mt-[40px] lg:mt-[60px]"><FeaturedWorkSection></FeaturedWorkSection></div>
+      <div className="mt-[40px] lg:mt-[60px]"><ServicesList></ServicesList></div>
+      <div className="mt-[40px] lg:mt-[60px]"><Marquee></Marquee></div>
+      <div className="mt-[40px] lg:mt-[60px]"><LegacyCards></LegacyCards></div>
+      
+      {/* Sections below keep their native layout spacing to prevent excessive scroll gaps */}
       <BlogCards></BlogCards>
       {/* <Spotlight></Spotlight> */}
       <CTABanner></CTABanner>

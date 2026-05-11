@@ -468,7 +468,7 @@ function MobileSection() {
                     ))}
                 </div>
 
-             
+
             </div>
             <div className="flex justify-center mt-4">
                 <button className="flex items-center justify-center w-full gap-2 bg-white text-center text-[#0f0f0f] rounded-full px-6 py-3 text-[16px]  cursor-pointer border-none">
@@ -490,7 +490,7 @@ export default function FeaturedWorkSection() {
                 <div className="md:hidden">
                     <MobileSection />
                 </div>
-           </div>
+            </div>
         </>
     );
 }
