@@ -31,11 +31,18 @@
 
 .fw-heading-img {
     display: inline-flex;
-    width: clamp(40px, 5vw, 70px);
-    height: clamp(40px, 5vw, 70px);
+    width: 54px;
+    height: 54px;
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .fw-heading-img {
+        width: 90px;
+        height: 90px;
+    }
 }
 
 .fw-heading-img img {

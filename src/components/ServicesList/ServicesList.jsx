@@ -144,7 +144,7 @@ export default function ServicesList() {
                         >
                             <div className="flex flex-wrap relative text-left justify-start w-full">
                                 <span className="inline mr-3">{splitChars('Our')}</span>
-                                <span className="inline-flex flex-shrink-0 relative overflow-hidden bg-black/[0.08] mr-2 md:mr-3 rounded-[15%] w-[75px] md:w-[120px] h-auto items-center hover:bg-black/[0.05]">
+                                <span className="inline-flex flex-shrink-0 relative overflow-hidden bg-black/[0.08] mr-2 md:mr-3 rounded-[15%] w-[54px] md:w-[90px] h-[54px] md:h-[90px] items-center hover:bg-black/[0.05]">
                                     <img src="/images/services/heading.jpg" alt="" className="w-full h-full object-cover object-center block" />
                                 </span>
                                 <span className="inline mr-3">{splitChars('Services')}</span>
