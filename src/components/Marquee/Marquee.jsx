@@ -88,14 +88,14 @@ export default function Marquee() {
 
     const group = (
         <div className="flex items-center gap-4 px-2 py-5 shrink-0 lg:gap-10 lg:px-5 lg:py-10">
-            <a href="/brief" className="marquee-title-wrap flex flex-1 no-underline">
+            <button type="button" className="marquee-title-wrap flex flex-1 no-underline border-none bg-transparent outline-none cursor-pointer p-0 appearance-none">
                 <h2
                     className="marquee-title inline-flex flex-wrap text-left justify-start text-[#111212] leading-[0.9] font-medium m-0 flex-1 whitespace-nowrap font-['saans',system-ui,sans-serif]"
                     style={{ letterSpacing: '-0.035em' }}
                 >
                     Chasing Consumers
                 </h2>
-            </a>
+            </button>
             <div className="marquee-img-wrap shrink-0 rounded-2xl overflow-hidden">
                 <div className="relative overflow-hidden w-full pt-[100%]">
                     <img
@@ -105,14 +105,14 @@ export default function Marquee() {
                     />
                 </div>
             </div>
-            <a href="/brief" className="marquee-title-wrap flex flex-1 no-underline">
+            <button type="button" className="marquee-title-wrap flex flex-1 no-underline border-none bg-transparent outline-none cursor-pointer p-0 appearance-none">
                 <h2
                     className="marquee-title inline-flex flex-wrap text-left justify-start text-[#111212] leading-[0.9] font-medium m-0 flex-1 whitespace-nowrap font-['saans',system-ui,sans-serif]"
                     style={{ letterSpacing: '-0.035em' }}
                 >
                     Not Algorithms
                 </h2>
-            </a>
+            </button>
         </div>
     )
 

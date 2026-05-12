@@ -90,7 +90,7 @@ export default function LogoMarquee() {
             <div
               className="flex w-max items-center"
               style={{
-                animation: "marquee 52s linear infinite",
+                animation: "marquee 85s linear infinite",
               }}
             >
               {loop.map((logo, idx) => (

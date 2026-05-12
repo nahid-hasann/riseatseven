@@ -19,11 +19,11 @@ function splitChars(text) {
 function ViewAllBtn() {
     const [hovered, setHovered] = useState(false)
     return (
-        <a
-            href="/services"
+        <button
+            type="button"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="inline-flex justify-center items-center gap-2 px-6 py-3 rounded-[24px] bg-white text-[#111212] text-base font-medium tracking-[-0.025em] no-underline overflow-hidden relative border border-transparent cursor-pointer w-full md:w-auto flex-row-reverse transition-[border-radius] duration-300 hover:rounded-xl"
+            className="inline-flex justify-center items-center gap-2 px-6 py-3 rounded-[24px] bg-white text-[#111212] text-base font-medium tracking-[-0.025em] no-underline overflow-hidden relative border-none outline-none cursor-pointer w-full md:w-auto flex-row-reverse transition-[border-radius] duration-300 hover:rounded-xl"
         >
             <div className="relative overflow-hidden">
                 <div className={`flex items-center gap-2 transition-transform duration-[600ms] ease-[cubic-bezier(0.135,0.9,0.15,1)] ${hovered ? '-translate-y-6' : 'translate-y-0'}`}>
@@ -35,7 +35,7 @@ function ViewAllBtn() {
                     <span className="text-xs inline-block align-middle mt-1">↗</span>
                 </div>
             </div>
-        </a>
+        </button>
     )
 }
 
@@ -46,9 +46,9 @@ function ServicesItem({ service, isLast }) {
             {!isLast && (
                 <div className="absolute w-full bottom-0 left-0 z-0 after:content-[''] after:block after:w-[90%] after:h-px after:bg-[#bebebe]" />
             )}
-            <a
-                href={service.href || '/services'}
-                className="grid relative z-10 no-underline text-[#111212] cursor-pointer"
+            <button
+                type="button"
+                className="grid relative z-10 no-underline text-[#111212] cursor-pointer w-full text-left bg-transparent border-none outline-none appearance-none"
                 style={{ gridTemplateColumns: '1fr' }}
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
@@ -116,7 +116,7 @@ function ServicesItem({ service, isLast }) {
                         </div>
                     </div>
                 </div>
-            </a>
+            </button>
         </div>
     )
 }
@@ -139,12 +139,12 @@ export default function ServicesList() {
                 <div className="col-span-12 grid grid-cols-12 gap-y-3 gap-x-3 md:gap-y-7 md:gap-x-5 md:border-b md:border-[#bebebe] md:pb-5">
                     <div className="col-span-11 md:col-span-9 flex items-end">
                         <h2
-                            className="inline-flex flex-col flex-wrap relative text-left justify-start text-[#111212] m-0 font-medium tracking-[-0.035em] leading-[0.9] text-6xl sm:text-[100px] md:text-[75px] lg:text-[75px] 2xl:text-[120px] lg:pr-1 lg:pb-2 lg:mt-4 lg:mb-[-12px]"
+                            className="inline-flex flex-col flex-wrap relative text-left justify-start text-[#111212] m-0 font-medium tracking-[-0.035em] leading-[0.9] text-6xl md:text-[100px] lg:pr-1 lg:pb-2 lg:mt-4 lg:mb-[-12px]"
                             aria-label="Our Services"
                         >
                             <div className="flex flex-wrap relative text-left justify-start w-full">
                                 <span className="inline mr-3">{splitChars('Our')}</span>
-                                <span className="inline-flex flex-shrink-0 relative overflow-hidden bg-black/[0.08] mr-2 md:mr-3 rounded-[15%] w-[60px] md:w-[90px] h-auto items-center hover:bg-black/[0.05]">
+                                <span className="inline-flex flex-shrink-0 relative overflow-hidden bg-black/[0.08] mr-2 md:mr-3 rounded-[15%] w-[75px] md:w-[120px] h-auto items-center hover:bg-black/[0.05]">
                                     <img src="/images/services/heading.jpg" alt="" className="w-full h-full object-cover object-center block" />
                                 </span>
                                 <span className="inline mr-3">{splitChars('Services')}</span>

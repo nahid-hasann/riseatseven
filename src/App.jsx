@@ -23,7 +23,7 @@ function App() {
       <div className="mt-[40px] lg:mt-[60px]"><ServicesList></ServicesList></div>
       <div className="mt-[40px] lg:mt-[60px]"><Marquee></Marquee></div>
       <div className="mt-[40px] lg:mt-[60px]"><LegacyCards></LegacyCards></div>
-      
+
       {/* Sections below keep their native layout spacing to prevent excessive scroll gaps */}
       <BlogCards></BlogCards>
       {/* <Spotlight></Spotlight> */}

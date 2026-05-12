@@ -302,9 +302,9 @@ function BlogCard({ post, onMouseMove, onMouseEnter, onMouseLeave: onCardLeave }
   }, [onCardLeave])
 
   return (
-    <a
-      href={post.href}
-      className="blog-card-link blog-card-cursor-area circle-mask-container"
+    <button
+      type="button"
+      className="blog-card-link blog-card-cursor-area circle-mask-container appearance-none border-none bg-transparent text-left w-full h-full p-0"
       onMouseOver={handleMouseOver}
       onMouseLeave={handleMouseLeave}
       onMouseMove={onMouseMove}
@@ -342,7 +342,7 @@ function BlogCard({ post, onMouseMove, onMouseEnter, onMouseLeave: onCardLeave }
         </div>
         <h2 className="blog-card-title js-heading">{post.title}</h2>
       </div>
-    </a>
+    </button>
   )
 }
 
@@ -457,12 +457,12 @@ export default function BlogCards() {
               </div>
 
               <div className="blog-cta-cell">
-                <a href="/blog" className="relative overflow-hidden bg-[#0f0f0f] text-white font-bold flex items-center justify-center h-[45px] px-[24px] rounded-[24px] hover:rounded-[12px] transition-all duration-300 ease-in-out group/btn active:scale-95 w-max ml-auto">
-                  <div className="relative h-[16px] w-full flex flex-col items-center overflow-hidden pointer-events-none">
-                    <span className="text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
-                    <span className="absolute top-7 text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
-                  </div>
-                </a>
+                <button type="button" className="relative z-50 cursor-pointer overflow-hidden bg-white text-black font-bold flex items-center justify-center h-[45px] w-[220px] rounded-[24px] hover:rounded-[12px] transition-all duration-300 ease-in-out group/btn active:scale-95 border-none outline-none">
+                    <div className="relative h-[16px] w-full flex flex-col items-center overflow-hidden pointer-events-none">
+                        <span className="text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7 whitespace-nowrap">Explore More Thoughts ↗</span>
+                        <span className="absolute top-7 text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7 whitespace-nowrap">Explore More Thoughts ↗</span>
+                    </div>
+                </button>
               </div>
             </div>
           </div>
@@ -508,12 +508,18 @@ export default function BlogCards() {
 
           {/* ── Mobile CTA ── */}
           <div className="blog-cta-mobile-col">
-            <a href="/blog" className="relative overflow-hidden bg-[#0f0f0f] text-white font-bold flex items-center justify-center h-[45px] w-full rounded-[24px] hover:rounded-[12px] transition-all duration-300 ease-in-out group/btn active:scale-95 mt-4">
-              <div className="relative h-[16px] w-full flex flex-col items-center overflow-hidden pointer-events-none">
-                <span className="text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
-                <span className="absolute top-7 text-[14px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/btn:-translate-y-7">Explore More Thoughts ↗</span>
+            <button type="button" className="blog-cta blog-cta-mobile border-none outline-none">
+              <div className="blog-cta-inner">
+                <div className="blog-cta-text">
+                  <span>Explore More Thoughts</span>
+                  <span className="blog-cta-arrow">↗</span>
+                </div>
+                <div className="blog-cta-text blog-cta-text-dupe">
+                  <span>Explore More Thoughts</span>
+                  <span className="blog-cta-arrow">↗</span>
+                </div>
               </div>
-            </a>
+            </button>
           </div>
 
         </div>
