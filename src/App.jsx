@@ -17,8 +17,8 @@ function App() {
     <div className="min-h-screen bg-[#f0efed]">
       <AnnouncementBar></AnnouncementBar>
       <Hero></Hero>
-      <div className="mt-[40px] lg:mt-[40px]"><LogoMarquee /></div>
-      <div className="mt-[40px] lg:mt-[20px]"><HeroServiceSection></HeroServiceSection></div>
+      <div className="mt-[0px] lg:mt-[40px]"><LogoMarquee /></div>
+      <div className="mt-[10px] lg:mt-[20px]"><HeroServiceSection></HeroServiceSection></div>
       <div className="mt-[40px] lg:mt-[60px]"><FeaturedWorkSection></FeaturedWorkSection></div>
       <div className="mt-[40px] lg:mt-[40px]"><ServicesList></ServicesList></div>
       <div className="mt-[0px] lg:mt-[0px]"><Marquee></Marquee></div>
